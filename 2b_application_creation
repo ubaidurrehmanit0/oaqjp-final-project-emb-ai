@@ -1,0 +1,17 @@
+# Task 2 - Activity 2: Application creation test
+#
+# Run the following commands in a terminal from the project root.
+# This transcript is a reproducible command guide, NOT captured execution
+# output. The Watson NLP response must be copied from your own live run.
+
+$ python3
+>>> from EmotionDetection.emotion_detection import emotion_detector
+>>> emotion_detector("I love this new technology.")
+
+# Expected behavior:
+# - The import completes without an exception.
+# - The function sends the text to the IBM Watson NLP EmotionPredict endpoint.
+# - The function returns the raw response body from the service.
+#
+# Paste the actual returned response below after running the commands:
+# ACTUAL_WATSON_RESPONSE: [paste live response here]

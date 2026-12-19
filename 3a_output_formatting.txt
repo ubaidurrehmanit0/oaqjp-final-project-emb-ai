@@ -8,7 +8,7 @@ HEADERS = {
 
 
 def emotion_detector(text_to_analyze):
-    """Return emotion scores in the expected dictionary format."""
+    """Return five emotion scores and the dominant emotion."""
     payload = {
         "raw_document": {
             "text": text_to_analyze
@@ -19,11 +19,15 @@ def emotion_detector(text_to_analyze):
     formatted_response = response.json()
 
     emotions = formatted_response["emotionPredictions"][0]["emotion"]
-
-    return {
+    scores = {
         "anger": emotions["anger"],
         "disgust": emotions["disgust"],
         "fear": emotions["fear"],
         "joy": emotions["joy"],
         "sadness": emotions["sadness"]
     }
+    scores["dominant_emotion"] = max(
+        scores, key=lambda emotion: scores[emotion]
+    )
+
+    return scores

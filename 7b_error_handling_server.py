@@ -15,15 +15,15 @@ def emotion_detector_route():
     """Analyze text and handle blank input before calling the detector."""
     text_to_analyze = request.args.get("textToAnalyze", "")
 
-    # Reject blank or whitespace-only input.
+    # Reject blank or whitespace-only input with the required error message.
     if not text_to_analyze.strip():
-        return "Invalid input! Please enter some text and try again.", 400
+        return "Invalid text! Please try again!", 400
 
     result = emotion_detector(text_to_analyze)
 
     # Handle an invalid-text response from the emotion detection service.
     if not result or result.get("dominant_emotion") is None:
-        return "Invalid text! Please try again.", 400
+        return "Invalid text! Please try again!", 400
 
     anger = result["anger"]
     disgust = result["disgust"]
